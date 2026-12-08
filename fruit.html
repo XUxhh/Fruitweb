@@ -124,12 +124,13 @@
   /* ---------- 传播纪事：迷你地图 + 会动的虚线 ---------- */
   .journey { margin-top: 64px; padding-top: 34px; border-top: 1px solid var(--hairline); }
   .journey__map { border-radius: 18px; border: 1px solid var(--hairline); background: color-mix(in srgb, var(--accent) 26%, #EADCB4); overflow: hidden; box-shadow: 0 8px 24px rgba(120,110,140,.12); }
-  .journey__map svg { display: block; width: 100%; height: auto; }
-  .journey__map .land { fill: #F8EBBD; fill-rule: evenodd; stroke: #C8A578; stroke-width: 1.4; stroke-linejoin: round; }
-  .journey__route { fill: none; stroke: var(--c); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 6 8; animation: journeyDash 1.6s linear infinite; }
-  .journey__dot { fill: var(--accent2); stroke: #fff; stroke-width: 1.6; }
-  .journey__stop { fill: var(--c); stroke: #fff; stroke-width: 1.4; }
-  .journey__num { fill: #fff; font-family: var(--latin); font-size: 12px; font-weight: 700; pointer-events: none; }
+  .journey__map svg { display: block; width: 100%; height: auto; --k: 1; }
+  .journey__map .land { fill: #F8EBBD; fill-rule: evenodd; stroke: #C8A578; stroke-width: calc(1.4 * var(--k)); stroke-linejoin: round; }
+  .journey__route { fill: none; stroke: var(--c); stroke-width: calc(2.4 * var(--k)); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: calc(6 * var(--k)) calc(8 * var(--k)); animation: journeyDash 1.6s linear infinite; }
+  .journey__dot { fill: var(--accent2); stroke: #fff; stroke-width: calc(1.6 * var(--k)); }
+  .journey__stop { fill: var(--c); stroke: #fff; stroke-width: calc(1.4 * var(--k)); }
+  .journey__num { fill: #fff; font-family: var(--latin); font-size: calc(12px * var(--k)); font-weight: 700; pointer-events: none; }
+  .journey__label { fill: var(--ink); font-family: var(--sans); font-size: calc(11px * var(--k)); font-weight: 500; paint-order: stroke; stroke: rgba(252,244,217,.92); stroke-width: calc(2.5px * var(--k)); stroke-linejoin: round; pointer-events: none; }
   .journey__stops { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 18px; list-style: none; padding: 0; }
   .journey__stops li { position: relative; padding: 12px 14px 12px 36px; border: 1px solid var(--hairline); border-radius: 12px; background: var(--paper); }
   .journey__stops li::before { content: attr(data-n); position: absolute; left: 11px; top: 13px; width: 18px; height: 18px; border-radius: 50%; background: var(--c); color: #fff; font-family: var(--latin); font-size: 11px; line-height: 18px; text-align: center; }
@@ -140,7 +141,30 @@
   .journey__src .label { letter-spacing: .16em; text-transform: uppercase; font-size: 10.5px; color: var(--accent-ink); }
   .journey__src a { color: var(--muted); border-bottom: 1px solid transparent; transition: color .3s, border-color .3s; }
   .journey__src a:hover { color: var(--accent-ink); border-bottom-color: var(--c); }
-  @keyframes journeyDash { to { stroke-dashoffset: -14; } }
+  @keyframes journeyDash { to { stroke-dashoffset: calc(-14 * var(--k)); } }
+
+  /* ---------- 水果小故事：羊皮卷手札 ---------- */
+  .story { margin-top: 64px; padding-top: 34px; border-top: 1px solid var(--hairline); }
+  .story__card {
+    position: relative; margin: 0; padding: 40px 46px 30px; border-radius: 20px;
+    background:
+      linear-gradient(180deg, rgba(120,80,55,.14), rgba(120,80,55,0) 30px),
+      linear-gradient(0deg, rgba(120,80,55,.18), rgba(120,80,55,0) 30px),
+      var(--paper);
+    border: 1px solid var(--hairline);
+    box-shadow: inset 0 1px 0 rgba(255,250,235,.65), inset 0 -1px 0 rgba(255,250,235,.5), 0 10px 32px rgba(120,110,140,.14);
+  }
+  .story__card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; border-radius: 20px 0 0 20px; background: linear-gradient(180deg, var(--c-soft), var(--c)); }
+  .story__title { font-family: var(--hand); font-size: clamp(30px, 3.6vw, 44px); line-height: 1.3; color: var(--c-deep); }
+  .story__body { margin-top: 18px; font-family: var(--serif); font-size: 16px; line-height: 2.05; color: var(--text); }
+  .story__body p + p { margin-top: 16px; }
+  .story__src { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; border-top: 1px dashed var(--hairline); padding-top: 14px; }
+  .story__src .label { letter-spacing: .16em; text-transform: uppercase; font-size: 10.5px; color: var(--accent-ink); }
+  .story__src a { color: var(--muted); border-bottom: 1px solid transparent; transition: color .3s, border-color .3s; }
+  .story__src a:hover { color: var(--accent-ink); border-bottom-color: var(--c); }
+  @media (max-width: 900px) {
+    .story__card { padding: 30px 24px 24px; }
+  }
 
   /* ---------- 翻页 ---------- */
   .pager { margin-top: 46px; display: flex; justify-content: space-between; gap: 20px; }
@@ -255,6 +279,19 @@
       </div>
       <ol class="journey__stops" id="journey-stops"></ol>
       <div class="journey__src" id="journey-src"></div>
+    </section>
+
+    <!-- 水果小故事：真实轶事手札 -->
+    <section class="story" id="story" aria-label="水果小故事">
+      <div class="fan-head">
+        <h2>一则小故事</h2>
+        <span class="hint">真实轶事 · 有据可查</span>
+      </div>
+      <figure class="story__card">
+        <figcaption class="story__title" id="story-title"></figcaption>
+        <div class="story__body" id="story-body"></div>
+        <footer class="story__src" id="story-src"></footer>
+      </figure>
     </section>
 
     <div class="pager">
@@ -406,6 +443,21 @@
     sourcesEl.innerHTML = '<span class="p-meta">暂无来源记录</span>';
   }
 
+  // 水果小故事：真实轶事手札
+  const storyEl = document.getElementById("story");
+  if (f.story && f.story.paras && f.story.paras.length) {
+    document.getElementById("story-title").textContent = f.story.title || "";
+    document.getElementById("story-body").innerHTML = f.story.paras.map(p => '<p>' + p + '</p>').join("");
+    const storySrc = document.getElementById("story-src");
+    storySrc.innerHTML = '<span class="label">来源</span>' + (f.story.sources || []).map(u => {
+      let label;
+      try { label = new URL(u).hostname.replace(/^www\./, ""); } catch (e) { label = u; }
+      return '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
+    }).join("");
+  } else {
+    storyEl.style.display = "none";
+  }
+
   // 传播纪事：迷你世界地图 + 会动的虚线传播路径
   const journeyEl = document.getElementById("journey");
   function renderJourney(stops) {
@@ -479,6 +531,24 @@
     svg.innerHTML = landD.map(d => '<path class="land" d="' + d + '"/>').join("");
 
     const pts = stops.map(s => [px(s.lon), py(s.lat)]);
+
+    // 按路线范围自动取景：框住停靠点所在区域并放大，窄范围路线更清晰
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    let vx0 = Math.min.apply(null, xs), vx1 = Math.max.apply(null, xs);
+    let vy0 = Math.min.apply(null, ys), vy1 = Math.max.apply(null, ys);
+    const padX = Math.max((vx1 - vx0) * 0.25, 40);
+    const padY = Math.max((vy1 - vy0) * 0.25, 40);
+    vx0 -= padX; vx1 += padX; vy0 -= padY; vy1 += padY;
+    let vw = vx1 - vx0, vh = vy1 - vy0;
+    if (vw / vh > 2) { vh = vw / 2; const cy = (vy0 + vy1) / 2; vy0 = cy - vh / 2; vy1 = cy + vh / 2; }
+    else if (vw / vh < 2) { vw = vh * 2; const cx = (vx0 + vx1) / 2; vx0 = cx - vw / 2; vx1 = cx + vw / 2; }
+    vw = vx1 - vx0; vh = vy1 - vy0;
+    if (vw > MAP_W) { vx0 = 0; vw = MAP_W; } else { if (vx0 < 0) vx0 = 0; if (vx0 + vw > MAP_W) vx0 = MAP_W - vw; }
+    if (vh > MAP_H) { vy0 = 0; vh = MAP_H; } else { if (vy0 < 0) vy0 = 0; if (vy0 + vh > MAP_H) vy0 = MAP_H - vh; }
+    const K = vw / MAP_W;
+    svg.setAttribute("viewBox", [vx0.toFixed(2), vy0.toFixed(2), vw.toFixed(2), vh.toFixed(2)].join(" "));
+    svg.style.setProperty("--k", K.toFixed(4));
+
     // Catmull-Rom → 三次贝塞尔，让路线如航行般平滑
     let d = "M" + pts[0][0].toFixed(2) + "," + pts[0][1].toFixed(2);
     for (let i = 0; i < pts.length - 1; i++) {
@@ -498,7 +568,7 @@
       c.setAttribute("class", "journey__stop");
       c.setAttribute("cx", pts[i][0]);
       c.setAttribute("cy", pts[i][1]);
-      c.setAttribute("r", i === 0 ? 13 : 11);
+      c.setAttribute("r", ((i === 0 ? 13 : 11) * K).toFixed(2));
       svg.appendChild(c);
       const t = document.createElementNS(SVGNS, "text");
       t.setAttribute("class", "journey__num");
@@ -508,12 +578,21 @@
       t.setAttribute("dominant-baseline", "central");
       t.textContent = i + 1;
       svg.appendChild(t);
+
+      const lab = document.createElementNS(SVGNS, "text");
+      lab.setAttribute("class", "journey__label");
+      lab.setAttribute("x", pts[i][0]);
+      lab.setAttribute("y", pts[i][1] + (i % 2 === 0 ? -1 : 1) * (20 * K));
+      lab.setAttribute("text-anchor", "middle");
+      lab.setAttribute("dominant-baseline", "central");
+      lab.textContent = s.place.split(/[（(]/)[0];
+      svg.appendChild(lab);
     });
 
     // 沿路线移动的「航行点」
     const dot = document.createElementNS(SVGNS, "circle");
     dot.setAttribute("class", "journey__dot");
-    dot.setAttribute("r", 4);
+    dot.setAttribute("r", (4 * K).toFixed(2));
     dot.setAttribute("cx", pts[0][0]);
     dot.setAttribute("cy", pts[0][1]);
     svg.appendChild(dot);
