@@ -48,6 +48,7 @@
   /* ---------- 首屏：标本区（满屏，只展示图片+名称+基础介绍） ---------- */
   .hero { min-height: 88vh; display: grid; grid-template-columns: minmax(300px, 520px) 1fr; gap: 64px; align-items: center; padding: 4vh 0 5vh; }
   .plate { position: relative; aspect-ratio: 4 / 5; background: var(--c); overflow: hidden; box-shadow: 0 34px 80px rgba(120,110,140,.34); }
+  .plate__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .plate::before { content: ""; position: absolute; inset: 16px; border: 1px solid rgba(252,244,217,.5); z-index: 2; }
   .plate::after { content: ""; position: absolute; inset: 26px; border: 1px solid rgba(252,244,217,.28); z-index: 2; }
   .plate__shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(0,0,0,.52)); }
@@ -224,6 +225,7 @@
     <!-- 首屏：只展示图片 + 名称 + 基础介绍 -->
     <section class="hero">
       <aside class="plate" id="d-media">
+        <img class="plate__img" id="d-img" alt="">
         <span class="plate__shade"></span>
         <span class="plate__num" id="d-num">01</span>
         <div class="plate__tag">
@@ -331,6 +333,7 @@
   document.getElementById("d-num").textContent = num;
   document.getElementById("d-en").textContent = f.english;
   document.getElementById("d-region-tag").textContent = f.regionName;
+  document.getElementById("d-img").src = "竖版/" + num + f.name + ".webp";
 
   // 稀有度环形仪表
   const R = 36, CIRC = 2 * Math.PI * R;
