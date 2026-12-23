@@ -331,7 +331,7 @@
   if (splash) {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fx = document.getElementById("splashFx");
-    if (reduced || !fx || !fx.getContext) {
+    if (reduced || !fx || !fx.getContext || dlKey) {
       splash.remove();
     } else {
       // 按物理像素取整（devicePixelRatio），文字才清晰；总量封顶 ~3M 保证逐帧擦除流畅
