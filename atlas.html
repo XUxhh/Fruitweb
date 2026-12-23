@@ -85,12 +85,12 @@
   .region-block__count { font-family: var(--sans); font-size: 13px; color: var(--muted); margin-left: auto; }
 
   .region__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
-  .card { position: relative; display: flex; flex-direction: column; gap: 11px; padding: 20px; border-radius: 20px; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 15%, #fff) 0%, color-mix(in srgb, var(--c) 4%, #fff) 46%, #fff 100%); border: 1px solid var(--hairline); box-shadow: 0 8px 24px rgba(0,0,0,.05); transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s; }
+  .card { position: relative; display: flex; flex-direction: column; gap: 11px; padding: 20px; border-radius: 20px; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 8%, rgba(255,255,255,.94)) 0%, color-mix(in srgb, var(--c) 3%, rgba(255,255,255,.8)) 46%, rgba(255,255,255,.76) 100%); border: 1px solid rgba(255,255,255,.75); box-shadow: 0 8px 24px rgba(0,0,0,.07); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s; }
   .card:hover { transform: translateY(-7px) scale(1.045); box-shadow: 0 26px 56px rgba(0,0,0,.17); z-index: 1; }
   .card__swatch { width: 100%; height: 96px; border-radius: 14px; background: var(--c); position: relative; overflow: hidden; }
   .card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .card__swatch::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(0,0,0,.16)); }
-  .card__num { position: absolute; top: 12px; right: 14px; font-family: var(--latin); font-style: italic; font-size: 14px; color: rgba(255,255,255,.85); }
+  .card__num { position: absolute; top: 12px; right: 14px; font-family: var(--latin); font-style: italic; font-size: 14px; color: #1A1A1A; text-shadow: 0 1px 2px rgba(255,255,255,.9), 0 0 5px rgba(255,255,255,.55); }
   .card__name { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.2; color: var(--ink); white-space: nowrap; }
   .card__latin { font-family: var(--latin); font-style: italic; font-size: 13px; color: var(--muted); }
   .card__flavor { font-size: 13px; color: var(--muted); line-height: 1.65; }
@@ -98,7 +98,7 @@
 
   /* ---------- 大洲标签（最右侧悬浮 · 液态玻璃 · 点击切换 · 选中放大） ---------- */
   .tabs {
-    position: fixed; right: 22px; top: 50%; transform: translateY(-50%);
+    position: fixed; right: 22px; top: calc(50% + 52px); transform: translateY(-50%);
     z-index: 50;
     display: flex; flex-direction: column; gap: 9px;
     width: 148px;
@@ -288,8 +288,17 @@
   }
   tabs.addEventListener("click", e => {
     const t = e.target.closest(".tab");
-    if (t) selectRegion(t.dataset.key);
+    if (t) {
+      selectRegion(t.dataset.key);
+      if (window.Music) window.Music.play(t.dataset.key === "all" ? "main" : t.dataset.key);
+    }
   });
+
+  // 深链：从首页/菜单跳转过来（atlas.html?key=非洲）时，自动聚焦到该大洲
+  const dlKey = new URLSearchParams(location.search).get("key");
+  if (dlKey && dlKey !== "all") {
+    requestAnimationFrame(() => requestAnimationFrame(() => selectRegion(dlKey)));
+  }
 
   // 右上角汉堡菜单（对齐首页）：大洲导航 + 悬停预览该大洲水果
   const menuLinks = document.getElementById("menuLinks");
@@ -299,7 +308,7 @@
     REGIONS.map(rr => {
       const fruits = FRUITS.filter(x => x.region === rr.key);
       return '<div class="menu__item">' +
-        '<a class="menu__link" href="region.html?key=' + rr.key + '"><i>' + rr.num + '</i> ' + rr.name + '</a>' +
+        '<a class="menu__link" href="atlas.html?key=' + rr.key + '"><i>' + rr.num + '</i> ' + rr.name + '</a>' +
         '<div class="menu__flyout">' +
           fruits.map(x => '<a class="menu__fruit" href="fruit.html?id=' + x.id + '"><span class="menu__fruit-dot" style="--c:' + x.color + '"></span><span>' + x.name + '</span><i class="menu__fruit-latin">' + x.latin + '</i></a>').join("") +
         '</div>' +

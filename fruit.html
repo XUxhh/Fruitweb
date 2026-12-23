@@ -207,7 +207,7 @@
   }
 </style>
 </head>
-<body>
+<body class="page-fruit">
   <div class="bg" aria-hidden="true"></div>
 
   <header class="nav">
@@ -309,11 +309,13 @@
 
 <script src="data/world.js"></script>
 <script src="data/fruits.js"></script>
+<script src="data/audio.js"></script>
 <script>
   const params = new URLSearchParams(location.search);
   const id = params.get("id") || FRUITS[0].id;
   const idx = FRUITS.findIndex(f => f.id === id);
   const f = FRUITS[idx] || FRUITS[0];
+  window.PAGE_REGION = f.region;
   const num = String(FRUITS.indexOf(f) + 1).padStart(2, "0");
 
   document.documentElement.style.setProperty("--c", f.color);
@@ -566,6 +568,27 @@
     route.setAttribute("d", d);
     svg.appendChild(route);
 
+    // 标签防重叠：贪心放置（优先上方，重叠则放下方/更远，避开其它站点圆点）
+    const placedBoxes = [];
+    const stopR = 15 * K;
+    function overlap(a, b) { return a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0; }
+    function labelY(i, text) {
+      const w = text.length * 11 * K * 0.62;
+      const h = 11 * K;
+      const off = 20 * K;
+      const tries = [-off, off, -off * 2.1, off * 2.1];
+      for (let ti = 0; ti < tries.length; ti++) {
+        const y = pts[i][1] + tries[ti];
+        const box = { x0: pts[i][0] - w / 2, x1: pts[i][0] + w / 2, y0: y - h / 2, y1: y + h / 2 };
+        const hitLabel = placedBoxes.some(b => overlap(box, b));
+        const hitStop = pts.some((p, si) => si !== i && overlap(box, { x0: p[0] - stopR, x1: p[0] + stopR, y0: p[1] - stopR, y1: p[1] + stopR }));
+        if (!hitLabel && !hitStop) { placedBoxes.push(box); return y; }
+      }
+      const y = pts[i][1] + off * 2.1;
+      placedBoxes.push({ x0: pts[i][0] - w / 2, x1: pts[i][0] + w / 2, y0: y - h / 2, y1: y + h / 2 });
+      return y;
+    }
+
     stops.forEach((s, i) => {
       const c = document.createElementNS(SVGNS, "circle");
       c.setAttribute("class", "journey__stop");
@@ -582,13 +605,14 @@
       t.textContent = i + 1;
       svg.appendChild(t);
 
+      const labText = s.place.split(/[（(]/)[0];
       const lab = document.createElementNS(SVGNS, "text");
       lab.setAttribute("class", "journey__label");
       lab.setAttribute("x", pts[i][0]);
-      lab.setAttribute("y", pts[i][1] + (i % 2 === 0 ? -1 : 1) * (20 * K));
+      lab.setAttribute("y", labelY(i, labText));
       lab.setAttribute("text-anchor", "middle");
       lab.setAttribute("dominant-baseline", "central");
-      lab.textContent = s.place.split(/[（(]/)[0];
+      lab.textContent = labText;
       svg.appendChild(lab);
     });
 

@@ -134,15 +134,16 @@
   .hero__over .script { font-size: 1.65em; color: #6B5B3E; }
 
   .hero__title {
-    font-family: var(--display); font-weight: 900; font-size: clamp(56px, 7.6vw, 126px);
-    line-height: 1.02; letter-spacing: .04em; white-space: nowrap; color: #3F5A2E; margin-top: 16px;
+    font-family: var(--display); font-weight: 900; font-size: clamp(64px, 8.5vw, 148px);
+    line-height: 1.02; letter-spacing: .04em; white-space: nowrap; color: rgba(74, 102, 48, 0.92); margin-top: 16px;
     text-shadow:
-      0 1px 0 rgba(255,255,255,.6),
-      0 -1px 1px rgba(0,0,0,.14),
-      0 2px 3px rgba(58,76,44,.30),
-      0 6px 16px rgba(58,76,44,.22);
+      0 1px 0 rgba(255,255,255,.7),
+      0 -1px 1px rgba(20,30,12,.18),
+      0 3px 4px rgba(40,55,26,.32),
+      0 8px 20px rgba(40,55,26,.24),
+      0 16px 40px rgba(40,55,26,.16);
   }
-  .char { display: inline-block; opacity: 0; transform: translateY(.55em) rotateX(-45deg); transform-origin: bottom; animation: charIn .5s cubic-bezier(.2,.7,.2,1) forwards; }
+  .char { display: inline-block; opacity: 0; transform: translateY(.55em) rotateX(-45deg); transform-origin: bottom; animation: charIn .38s cubic-bezier(.2,.7,.2,1) forwards; }
   @keyframes charIn { to { opacity: 1; transform: none; } }
   .hero__dek { font-size: 15px; letter-spacing: .06em; color: #332D20; white-space: nowrap; line-height: 1.75; opacity: 1; margin-top: 14px; }
   .fade { opacity: 0; transform: translateY(16px); animation: fadeIn .9s var(--ease) forwards; }
@@ -280,7 +281,7 @@
   .marker:hover .dot { transform: scale(1.5); }
   .marker.dim { opacity: .12; }
 
-  .map-focus-label { position: absolute; z-index: 6; display: flex; align-items: center; gap: 12px; padding: 11px 18px 11px 12px; border-radius: 16px; background: linear-gradient(135deg, rgba(255,255,255,.86), rgba(255,255,255,.5)); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%); border: 1px solid rgba(255,255,255,.92); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 14px 34px rgba(120,110,140,.22); pointer-events: none; white-space: nowrap; transform: translate(-50%, calc(-100% - 20px)); opacity: 0; transition: opacity .3s var(--ease), transform .3s var(--ease); }
+  .map-focus-label { position: absolute; z-index: 6; display: flex; align-items: center; gap: 12px; padding: 11px 18px 11px 12px; border-radius: 16px; background: linear-gradient(135deg, rgba(255,255,255,.86), rgba(255,255,255,.5)); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%); border: 1px solid rgba(255,255,255,.92); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 14px 34px rgba(120,110,140,.22); pointer-events: none; white-space: nowrap; transform: translate(-50%, 0); opacity: 0; transition: opacity .3s var(--ease), transform .3s var(--ease); }
   .map-focus-label.show { opacity: 1; }
   .map-focus-label__num { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-family: var(--latin); font-style: italic; font-size: 12px; letter-spacing: .06em; color: #F8EBBD; background: linear-gradient(135deg, #6B9136, #457635); box-shadow: 0 5px 14px rgba(69,118,53,.35); }
   .map-focus-label__text { display: flex; flex-direction: column; }
@@ -333,7 +334,7 @@
   .strip-card__swatch { width: 100%; height: 110px; border-radius: 14px; background: var(--c); position: relative; overflow: hidden; }
   .strip-card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .strip-card__swatch::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(0,0,0,.16)); }
-  .strip-card__num { position: absolute; top: 10px; right: 12px; font-family: var(--latin); font-style: italic; font-size: 14px; color: rgba(255,255,255,.85); }
+  .strip-card__num { position: absolute; top: 10px; right: 12px; font-family: var(--latin); font-style: italic; font-size: 14px; color: #1A1A1A; text-shadow: 0 1px 2px rgba(255,255,255,.9), 0 0 5px rgba(255,255,255,.55); }
   .strip-card__name { font-family: var(--display); font-weight: 600; font-size: 20px; line-height: 1.2; color: var(--ink); cursor: pointer; transition: color .2s var(--ease); }
   .strip-card__name:hover { color: var(--accent); text-decoration: underline; text-decoration-color: rgba(107,145,54,.4); text-underline-offset: 4px; }
   .strip-card__latin { font-family: var(--latin); font-style: italic; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -478,7 +479,7 @@
 
   /* 票面排版 */
   .ticket__brand { font-family: var(--latin); font-style: italic; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8A6B4C; }
-  .ticket__title { font-family: var(--display); font-weight: 900; font-size: clamp(30px, 5vw, 44px); line-height: 1.05; letter-spacing: .06em; color: #3B2A1B; margin: 6px 0 2px; }
+  .ticket__title { font-family: var(--display); font-weight: 900; font-size: clamp(44px, 6.5vw, 64px); line-height: 1.03; letter-spacing: .06em; color: #3B2A1B; margin: 4px 0 2px; text-shadow: 0 1px 0 rgba(255,255,255,.65), 0 -1px 1px rgba(50,32,16,.15), 0 3px 5px rgba(60,42,24,.22), 0 9px 24px rgba(60,42,24,.16); }
   .ticket__sub { font-family: var(--serif); font-size: 12px; letter-spacing: .08em; color: #6E543C; }
   .ticket__sub em { font-family: var(--latin); font-style: italic; color: #8A6B4C; }
   .ticket__row { display: flex; gap: 18px; margin-top: 12px; }
@@ -578,6 +579,9 @@
     (function () {
       var root = document.getElementById("scrollOpen");
       if (!root) return;
+      // 只在本次会话第一次到达首页时显示开屏，之后不再出现
+      if (sessionStorage.getItem("fruitweb_splash_done")) { root.remove(); return; }
+      sessionStorage.setItem("fruitweb_splash_done", "1");
       var ticket = document.getElementById("ticket");
       var main = ticket.querySelector(".ticket__main");
       var stub = document.getElementById("ticketStub");
@@ -658,6 +662,7 @@
 
       function complete() {
         torn = true;
+        if (window.Music) window.Music.play("main");
         stub.style.transition = "";
         stub.style.transform = "";
         ticket.classList.remove("is-hover");
@@ -773,13 +778,13 @@
     <nav class="menu__links">
       <a href="index.html#atlas"><i>00</i> 图鉴总览</a>
       <a href="atlas.html"><i>✦</i> 全图鉴</a>
-      <a href="region.html?key=asia-se"><i>01</i> 东南亚</a>
-      <a href="region.html?key=asia-east"><i>02</i> 东亚</a>
-      <a href="region.html?key=africa"><i>03</i> 非洲</a>
-      <a href="region.html?key=south-america"><i>04</i> 南美洲</a>
-      <a href="region.html?key=central-america"><i>05</i> 中美洲</a>
-      <a href="region.html?key=oceania"><i>06</i> 大洋洲</a>
-      <a href="region.html?key=north-america"><i>07</i> 北美洲</a>
+      <a href="atlas.html?key=asia-se"><i>01</i> 东南亚</a>
+      <a href="atlas.html?key=asia-east"><i>02</i> 东亚</a>
+      <a href="atlas.html?key=africa"><i>03</i> 非洲</a>
+      <a href="atlas.html?key=south-america"><i>04</i> 南美洲</a>
+      <a href="atlas.html?key=central-america"><i>05</i> 中美洲</a>
+      <a href="atlas.html?key=oceania"><i>06</i> 大洋洲</a>
+      <a href="atlas.html?key=north-america"><i>07</i> 北美洲</a>
     </nav>
   </div>
 
@@ -787,7 +792,7 @@
     <div class="hero__inner">
       <div class="hero__content">
         <span class="hero__over fade" style="animation-delay:.05s"><span class="script">Exotic Fruit Atlas</span>· 全球奇异水果图鉴</span>
-        <h1 class="hero__title fade" id="heroTitle" style="animation-delay:.1s;animation-duration:.55s">果物奇观</h1>
+        <h1 class="hero__title fade" id="heroTitle" style="animation-delay:0s;animation-duration:.4s">果物奇观</h1>
         <p class="hero__dek fade" style="animation-delay:.55s">把散落在地球每个角落的奇异果实，收进一颗会转动的地球。</p>
         <div class="hero__cta-wrap fade" style="animation-delay:.78s">
           <a class="btn btn--primary" href="#atlas">探索世界图鉴 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -892,7 +897,7 @@
     [...text].forEach((ch, i) => {
       const s = document.createElement("span");
       s.className = "char"; s.textContent = ch;
-      s.style.animationDelay = (0.06 + i * 0.05) + "s";
+      s.style.animationDelay = (0.02 + i * 0.03) + "s";
       el.appendChild(s);
     });
   }
@@ -1088,14 +1093,9 @@
         : "";
       const list = FRUITS.filter(f => f.region === key);
       if (list.length) {
-        let sx = 0, sy = 0;
-        list.forEach(f => {
-          const lat = 90 - (f.y / 100) * 180;
-          sx += f.x;
-          sy += (MAP_LAT_TOP - lat) / (MAP_LAT_TOP - MAP_LAT_BOT) * 100;
-        });
-        label.style.left = (sx / list.length) + "%";
-        label.style.top = (sy / list.length) + "%";
+        // 固定在地图顶部居中，避免标签盖住水果标记
+        label.style.left = "50%";
+        label.style.top = "3%";
       }
       label.classList.add("show");
     } else {
@@ -1111,7 +1111,7 @@
       '<span class="region-chip__name">全图鉴</span>' +
       '</a>';
     nav.innerHTML = allChip + REGIONS.map(r =>
-      '<a class="region-chip" href="region.html?key=' + r.key + '" data-key="' + r.key + '" aria-label="进入' + r.name + '图鉴">' +
+      '<a class="region-chip" href="atlas.html?key=' + r.key + '" data-key="' + r.key + '" aria-label="进入' + r.name + '图鉴">' +
       '<span class="region-chip__num">' + r.num + '</span>' +
       '<span class="region-chip__name">' + r.name + '</span>' +
       '</a>'
