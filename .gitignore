@@ -1,6 +1,9 @@
 # Claude 本地项目数据（不发布）
 .claude/
 
+# AI 交互记录（含开发对话隐私，不发布）
+AI交互记录/
+
 # 系统文件
 .DS_Store
 Thumbs.db
